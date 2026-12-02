@@ -1,6 +1,10 @@
-# New workflow for release builds.
-# This is separate from the dev branch workflow,
-# added specifically for manually-triggered builds and master-targeted releases.
+# Release builds.
+#
+# Pushing a version tag (e.g. `git push origin v1.1.0`) builds all four packages and publishes
+# a GitHub release with them, no manual steps needed. The tag must match <Version> in DayOwl.csproj.
+# Release notes come from docs/release-notes/<tag>.md when that file exists.
+#
+# Running the workflow by hand (workflow_dispatch) only builds and keeps the zips as run artifacts.
 
 name: Release Builds
 
@@ -8,16 +12,14 @@ permissions:
   contents: write
 
 on:
-  release:
-    types:
-      - created
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
 
   build:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.release.target_commitish == 'master' }}
-
     strategy:
       matrix:
         # "standalone" profiles are self-contained (no .NET install needed);
@@ -40,34 +42,61 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Install the .NET Core workload
-      - name: Install .NET Core
+      # A release tag must match the version baked into the exe, or About would show the wrong number.
+      - name: Check tag matches project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          [xml]$proj = Get-Content "$env:Solution_Path/DayOwl.csproj"
+          $version = ($proj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          if ($tag -ne $version) { throw "Tag v$tag does not match <Version>$version</Version> in DayOwl.csproj" }
+
+      - name: Install .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10
           dotnet-quality: ga
 
-      # Publish application (restore will happen automatically with correct RuntimeIdentifier)
       - name: Publish application (${{ matrix.configuration }} - ${{ matrix.profile }})
         run: dotnet publish $env:Solution_Name -c ${{ matrix.configuration }} /p:PublishProfile=${{ matrix.profile }}
 
-      # Create zip file of published application
       - name: Create zip archive
         run: |
           $publishPath = "${{ env.Solution_Path }}/bin/${{ matrix.configuration }}/publish/${{ matrix.profile }}"
-          $zipName = "${{ matrix.asset }}.zip"
-          Compress-Archive -Path "$publishPath/*" -DestinationPath $zipName
+          Compress-Archive -Path "$publishPath/*" -DestinationPath "${{ matrix.asset }}.zip"
 
-      # Upload build artifacts
-      - name: Upload build artifacts
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset }}
-          path: ${{ env.Solution_Path }}/bin/${{ matrix.configuration }}/publish/${{ matrix.profile }}/
+          path: ${{ matrix.asset }}.zip
 
-      # Upload to release (only when triggered by release creation)
-      - name: Upload to release
-        if: github.event_name == 'release'
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Prepare release notes
+        id: notes
+        run: |
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          notes="docs/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then cp "$notes" notes.md; else echo "DayOwl ${GITHUB_REF_NAME#v}" > notes.md; fi
+
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ matrix.asset }}.zip
+          name: Дневная сова ${{ steps.notes.outputs.version }}
+          body_path: notes.md
+          files: dist/*.zip
+          fail_on_unmatched_files: true

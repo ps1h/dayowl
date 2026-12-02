@@ -39,6 +39,14 @@ public static class Program
     // let the error surface through the normal error reporting below rather than crashing silently.
     try
     {
+      // Settings live in a per-version folder; on the first run of a new version, carry over the previous one's.
+      if (Settings.Default.UpgradeRequired)
+      {
+        Settings.Default.Upgrade ();
+        Settings.Default.UpgradeRequired = false;
+        Settings.Default.Save ();
+      }
+
       Localization.Apply (Settings.Default.Language);
     }
     catch (Exception)
