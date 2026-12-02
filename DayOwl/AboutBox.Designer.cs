@@ -1,5 +1,5 @@
 ﻿
-namespace ArkaneSystems.MouseJiggler
+namespace DayOwl
 {
     sealed partial class AboutBox
     {

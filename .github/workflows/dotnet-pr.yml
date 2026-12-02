@@ -22,7 +22,7 @@ jobs:
     runs-on: windows-latest
 
     env:
-      Solution_Name: MouseJiggler/MouseJiggler.sln
+      Solution_Name: DayOwl/DayOwl.sln
 
     steps:
       - name: Checkout

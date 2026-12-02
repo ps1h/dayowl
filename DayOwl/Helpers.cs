@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - Helpers.cs
+// DayOwl - Helpers.cs
 // 
 // Created by: Alistair J R Young (avatar) at 2021/01/20 7:40 PM.
 // Updates by: Dimitris Panokostas (midwan)
@@ -19,7 +19,7 @@ using Windows.Win32.UI.Input.KeyboardAndMouse;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 internal static class Helpers
 {

@@ -44,10 +44,10 @@ DayOwl [options]
 Requires the .NET 10 SDK on Windows.
 
 ```
-dotnet publish MouseJiggler/MouseJiggler.csproj -c Release -p:PublishProfile=standalone-x64
+dotnet publish DayOwl/DayOwl.csproj -c Release -p:PublishProfile=standalone-x64
 ```
 
-The result is `MouseJiggler/bin/Release/publish/standalone-x64/DayOwl.exe`. Keep `DayOwl.dll.config` next to it: settings can't be read without it.
+The result is `DayOwl/bin/Release/publish/standalone-x64/DayOwl.exe`. Keep `DayOwl.dll.config` next to it: settings can't be read without it.
 
 ## License
 

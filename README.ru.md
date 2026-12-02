@@ -29,10 +29,10 @@
 Нужен .NET 10 SDK под Windows.
 
 ```
-dotnet publish MouseJiggler/MouseJiggler.csproj -c Release -p:PublishProfile=standalone-x64
+dotnet publish DayOwl/DayOwl.csproj -c Release -p:PublishProfile=standalone-x64
 ```
 
-Результат: `MouseJiggler/bin/Release/publish/standalone-x64/DayOwl.exe`. Файл `DayOwl.dll.config` должен лежать рядом с exe, без него настройки не читаются.
+Результат: `DayOwl/bin/Release/publish/standalone-x64/DayOwl.exe`. Файл `DayOwl.dll.config` должен лежать рядом с exe, без него настройки не читаются.
 
 ## Лицензия
 

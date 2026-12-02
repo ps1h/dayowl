@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - AppIcon.cs
+// DayOwl - AppIcon.cs
 //
 // DayOwl application icon, embedded in the assembly.
 
@@ -13,7 +13,7 @@ using System.Reflection;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 internal static class AppIcon
 {

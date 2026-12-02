@@ -1,4 +1,4 @@
-namespace ArkaneSystems.MouseJiggler
+namespace DayOwl
 {
   partial class MainForm
   {

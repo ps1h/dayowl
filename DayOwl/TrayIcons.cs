@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - TrayIcons.cs
+// DayOwl - TrayIcons.cs
 //
 // Selectable, state-coloured tray icons.
 
@@ -15,7 +15,7 @@ using System.Drawing.Drawing2D;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 /// <summary>
 ///     The picture used for the tray icon. Every style is recoloured green while jiggling and red while not.

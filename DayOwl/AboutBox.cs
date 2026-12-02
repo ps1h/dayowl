@@ -1,6 +1,6 @@
 ﻿#region header
 
-// MouseJiggler - AboutBox.cs
+// DayOwl - AboutBox.cs
 // 
 // Created by: Alistair J R Young (avatar) at 2021/01/22 2:24 PM.
 // Updates by: Dimitris Panokostas (midwan)
@@ -9,14 +9,14 @@
 
 #region using
 
-using ArkaneSystems.MouseJiggler.Properties;
+using DayOwl.Properties;
 using System;
 using System.Reflection;
 using System.Windows.Forms;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 public sealed partial class AboutBox : Form
 {

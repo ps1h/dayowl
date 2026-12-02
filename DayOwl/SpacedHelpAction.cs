@@ -3,7 +3,7 @@ using System.CommandLine;
 using System.CommandLine.Help;
 using System.CommandLine.Invocation;
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 /// <summary>
 /// Provides a command-line help action that displays a blank line before the standard help output.

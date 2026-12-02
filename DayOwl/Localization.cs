@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - Localization.cs
+// DayOwl - Localization.cs
 //
 // User-selectable UI language.
 
@@ -13,7 +13,7 @@ using System.Threading;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 internal static class Localization
 {

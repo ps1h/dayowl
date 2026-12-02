@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - Program.cs
+// DayOwl - Program.cs
 // 
 // Created by: Alistair J R Young (avatar) at 2021/01/22 4:12 PM.
 // Updates by: Dimitris Panokostas (midwan)
@@ -9,7 +9,7 @@
 
 #region using
 
-using ArkaneSystems.MouseJiggler.Properties;
+using DayOwl.Properties;
 using JetBrains.Annotations;
 using System;
 using System.CommandLine;
@@ -21,7 +21,7 @@ using Windows.Win32;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 [PublicAPI]
 public static class Program

@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - MainForm.cs
+// DayOwl - MainForm.cs
 // 
 // Created by: Alistair J R Young (avatar) at 2021/01/24 1:57 AM.
 // Updates by: Dimitris Panokostas (midwan)
@@ -9,7 +9,7 @@
 
 #region using
 
-using ArkaneSystems.MouseJiggler.Properties;
+using DayOwl.Properties;
 using Microsoft.Win32;
 using System;
 using System.ComponentModel;
@@ -21,7 +21,7 @@ using Windows.Win32.UI.Input.KeyboardAndMouse;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 public partial class MainForm : Form
 {

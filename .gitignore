@@ -176,7 +176,7 @@ UpgradeLog*.htm
 # Microsoft Fakes
 FakesAssemblies/
 /.vs
-/MouseJiggler/.vs
+/DayOwl/.vs
 
 # Chocolatey package
 *.nupkg

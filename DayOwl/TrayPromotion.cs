@@ -1,6 +1,6 @@
 #region header
 
-// MouseJiggler - TrayPromotion.cs
+// DayOwl - TrayPromotion.cs
 //
 // Keeps the tray icon on the taskbar itself rather than in the overflow ("^") flyout.
 
@@ -14,7 +14,7 @@ using System.IO;
 
 #endregion
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 /// <summary>
 ///     Windows 11 remembers, per executable path, whether a notification-area icon is shown on the taskbar
@@ -67,7 +67,7 @@ internal static class TrayPromotion
 
   /// <summary>
   ///     Explorer stores either the plain path or one starting with a known-folder GUID
-  ///     (e.g. "{374DE290-...}\MouseJiggler\MouseJiggler.exe" for Downloads), so compare the part after the GUID
+  ///     (e.g. "{374DE290-...}\DayOwl\DayOwl.exe" for Downloads), so compare the part after the GUID
   ///     against the end of our path in that case.
   /// </summary>
   private static bool PathsMatch (string storedPath, string exePath)

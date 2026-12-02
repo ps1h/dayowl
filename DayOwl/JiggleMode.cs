@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ArkaneSystems.MouseJiggler;
+namespace DayOwl;
 
 /// <summary>
 /// Specifies the available modes for jiggle behavior.

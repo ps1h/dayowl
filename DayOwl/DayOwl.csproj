@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <RootNamespace>ArkaneSystems.MouseJiggler</RootNamespace>
+    <RootNamespace>DayOwl</RootNamespace>
     <Nullable>enable</Nullable>
     <ApplicationIcon>DayOwl.ico</ApplicationIcon>
     <AssemblyName>DayOwl</AssemblyName>

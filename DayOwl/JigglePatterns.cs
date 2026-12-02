@@ -1,4 +1,4 @@
-﻿namespace ArkaneSystems.MouseJiggler;
+﻿namespace DayOwl;
 
 internal static class JigglePatterns
 {
