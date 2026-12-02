@@ -38,7 +38,7 @@ internal static class Helpers
   ///     Name of the system-wide event used to ask an already-running instance to stop jiggling, without
   ///     having to find and message its window. Session-local, matching the single-instance mutex's scope.
   /// </summary>
-  internal const string StopJigglingEventName = "ArkaneSystems.MouseJiggler.StopJigglingRequest";
+  internal const string StopJigglingEventName = "ps1h.DayOwl.StopJigglingRequest";
 
   #endregion Single instance signaling
 

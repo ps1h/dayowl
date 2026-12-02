@@ -94,6 +94,8 @@ public partial class MainForm : Form
       this.panelSettings.Visible = true;
     }
 
+    this.Icon = AppIcon.Get ();
+
     // UI language selector.
     this.cmbLanguage.Format += (_, e) =>
     {
@@ -261,7 +263,7 @@ public partial class MainForm : Form
     {
       _ = MessageBox.Show (this,
           string.Format (GetResourceString ("MainForm_HotKeyRegistrationFailed"), ToggleJigglingHotKeyText),
-          @"Mouse Jiggler",
+          GetResourceString ("AppName"),
           MessageBoxButtons.OK,
           MessageBoxIcon.Warning);
     }
@@ -488,7 +490,7 @@ public partial class MainForm : Form
 
     if (this.niTray.Visible)
       this.niTray.ShowBalloonTip (5000,
-          @"Mouse Jiggler",
+          GetResourceString ("AppName"),
           string.Format (GetResourceString ("MainForm_AutoStopBalloon"), deadline.ToString ("HH:mm", CultureInfo.InvariantCulture)),
           ToolTipIcon.Info);
 

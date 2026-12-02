@@ -24,6 +24,10 @@ public sealed partial class AboutBox : Form
   {
     this.InitializeComponent ();
 
+    this.Icon = AppIcon.Get ();
+    this.pbLogo.Image = AppIcon.GetBitmap (256);
+    this.pbLogo.SizeMode = PictureBoxSizeMode.Zoom;
+
     // Initialize the about box to display the product information from the assembly information.
     this.Text = string.Format (GetResourceString ("AboutBox_TitleFormat"), AssemblyTitle);
     this.lbProductName.Text = AssemblyProduct;

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,24 +6,28 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>ArkaneSystems.MouseJiggler</RootNamespace>
     <Nullable>enable</Nullable>
-    <ApplicationIcon>Mouse (ISO).ico</ApplicationIcon>
-    <Version>3.1.0</Version>
+    <ApplicationIcon>DayOwl.ico</ApplicationIcon>
+    <AssemblyName>DayOwl</AssemblyName>
+    <Product>DayOwl</Product>
+    <Version>1.0.0</Version>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SatelliteResourceLanguages>en;ru;zh-CN</SatelliteResourceLanguages>
-    <Authors>Alistair J. R. Young, Dimitris Panokostas</Authors>
-    <Company>Arkane Systems</Company>
+    <Authors>ps1h; based on Mouse Jiggler by Alistair J. R. Young, Dimitris Panokostas</Authors>
+    <Company>ps1h</Company>
     <Description>
-A utility to continuously jiggle the mouse pointer to prevent screen saver activation.
+DayOwl keeps your computer awake during the day by gently jiggling the mouse pointer, and goes to bed on time.
 
-Tick the 'Jiggling?' checkbox to begin jiggling the mouse; untick it to stop.
+Tick "Jiggling?" (or press Ctrl+Shift+J) to start; untick to stop. The tray icon is green while jiggling and red while not.
+Jiggling stops automatically at a scheduled time (23:00 by default), even if the computer was asleep at that moment.
+
 The jiggle mode (under "Settings...") can be set to one of four options:
   - Normal: the pointer moves slightly with each jiggle.
   - Zen: the system believes the pointer is moving, preventing screen saver activation, but the pointer does not actually move. This may not work for idle detection under all applications.
   - Circle: the pointer moves in a circular pattern.
   - Linear: the pointer slides left and right.
-Additional settings allow configuring the jiggle interval (in seconds), a distance multiplier, optional random timer variation, and optionally pausing jiggling while Windows is locked.
+Other settings: jiggle interval, distance multiplier, random timer variation, pausing while Windows is locked, auto-stop time, UI language, tray icon picture, and keeping the icon always visible in the tray.
 
 Command line options:
   -j, --jiggle - Start with jiggling enabled.
@@ -36,18 +40,21 @@ Command line options:
   -l, --respect-locked-state - Pause jiggling while the workstation is locked.
   --stop-jiggling - Tell an already-running instance to stop jiggling, then exit.
   -?, -h, --help - Show help and usage information
-  --version - Show version information</Description>
-    <Copyright>Copyright © Alistair J. R. Young 2007-2026</Copyright>
+  --version - Show version information
+
+DayOwl is a fork of Mouse Jiggler by Arkane Systems (https://github.com/arkane-systems/mousejiggler).
+    </Description>
+    <Copyright>Copyright © Alistair J. R. Young 2007-2026, ps1h 2026</Copyright>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageProjectUrl>https://github.com/arkane-systems/mousejiggler</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/ps1h/dayowl</PackageProjectUrl>
     <NeutralLanguage>en-US</NeutralLanguage>
-    <AssemblyVersion>3.1.0.0</AssemblyVersion>
-    <FileVersion>3.1.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/arkane-systems/mousejiggler</RepositoryUrl>
+    <RepositoryUrl>https://github.com/ps1h/dayowl</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-    <Title>MouseJiggler</Title>
+    <Title>DayOwl</Title>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
@@ -77,6 +84,10 @@ Command line options:
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="DayOwl.ico" LogicalName="DayOwl.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -103,8 +114,5 @@ Command line options:
     </None>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="winget\" />
-  </ItemGroup>
 
 </Project>

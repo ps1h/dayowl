@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutBox_Description" xml:space="preserve">
-    <value>Утилита, которая периодически двигает указатель мыши, чтобы не включалась заставка и компьютер не считался бездействующим.
+    <value>Дневная сова не даёт компьютеру уснуть днём: периодически слегка двигает указатель мыши, чтобы не включалась заставка и компьютер не считался бездействующим. А ночью ложится спать вовремя.
 
 Поставьте галочку «Двигать?», чтобы начать движение мыши; снимите её, чтобы остановить. То же самое делает горячая клавиша Ctrl+Shift+J. Значок в трее зелёный, когда движение включено, и красный, когда выключено.
 
@@ -35,7 +35,9 @@
   -l, --respect-locked-state - Приостанавливать движение, пока рабочая станция заблокирована.
   --stop-jiggling - Попросить уже запущенный экземпляр остановить движение и выйти.
   -?, -h, --help - Показать справку.
-  --version - Показать версию.</value>
+  --version - Показать версию.
+
+Дневная сова — форк программы Mouse Jiggler от Arkane Systems (https://github.com/arkane-systems/mousejiggler).</value>
   </data>
   <data name="AboutBox_TitleFormat" xml:space="preserve">
     <value>О программе {0}</value>
@@ -92,7 +94,7 @@
     <value>Движение каждые {0} с,{1} режим: {2} (Δ {3}).</value>
   </data>
   <data name="Program_AlreadyRunning" xml:space="preserve">
-    <value>Mouse Jiggler уже запущен. Выход.</value>
+    <value>Дневная сова уже запущена. Выход.</value>
   </data>
   <data name="Program_Error_DistanceTooLong" xml:space="preserve">
     <value>Множитель расстояния не может быть больше 120.</value>
@@ -134,19 +136,19 @@
     <value>Приостанавливать движение (и разрешать сон), пока рабочая станция заблокирована.</value>
   </data>
   <data name="Program_OptStopJiggling_Description" xml:space="preserve">
-    <value>Попросить уже запущенный Mouse Jiggler остановить движение и выйти. Само приложение не запускается.</value>
+    <value>Попросить уже запущенную Дневную сову остановить движение и выйти. Само приложение не запускается.</value>
   </data>
   <data name="Program_NoInstanceToStop" xml:space="preserve">
-    <value>Запущенный экземпляр Mouse Jiggler не найден.</value>
+    <value>Запущенная Дневная сова не найдена.</value>
   </data>
   <data name="Program_RootCommand_Description" xml:space="preserve">
     <value>Виртуально двигает мышь, чтобы компьютер не считался бездействующим.</value>
   </data>
   <data name="Program_UnexpectedError_Console" xml:space="preserve">
-    <value>В Mouse Jiggler произошла непредвиденная ошибка: {0}</value>
+    <value>В Дневной сове произошла непредвиденная ошибка: {0}</value>
   </data>
   <data name="Program_UnexpectedError_Dialog" xml:space="preserve">
-    <value>В Mouse Jiggler произошла непредвиденная ошибка:
+    <value>В Дневной сове произошла непредвиденная ошибка:
 
 {0}</value>
   </data>
@@ -176,5 +178,8 @@
   </data>
   <data name="MainForm_AlwaysInTrayLabel" xml:space="preserve">
     <value>Всегда показывать в трее</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Дневная сова</value>
   </data>
 </root>

@@ -55,7 +55,7 @@
     <value>每 {0} 秒晃动鼠标{1}，模式：{2} (Δ {3})。</value>
   </data>
   <data name="Program_AlreadyRunning" xml:space="preserve">
-    <value>Mouse Jiggler 已在运行，正在退出。</value>
+    <value>DayOwl 已在运行，正在退出。</value>
   </data>
   <data name="Program_Error_DistanceTooLong" xml:space="preserve">
     <value>距离倍率不能大于 120。</value>
@@ -97,19 +97,19 @@
     <value>锁定工作站时暂停晃动（并允许系统休眠）。</value>
   </data>
   <data name="Program_OptStopJiggling_Description" xml:space="preserve">
-    <value>通知正在运行的 Mouse Jiggler 停止晃动，然后退出。不会启动应用程序。</value>
+    <value>通知正在运行的 DayOwl 停止晃动，然后退出。不会启动应用程序。</value>
   </data>
   <data name="Program_NoInstanceToStop" xml:space="preserve">
-    <value>未找到正在运行的 Mouse Jiggler 实例。</value>
+    <value>未找到正在运行的 DayOwl 实例。</value>
   </data>
   <data name="Program_RootCommand_Description" xml:space="preserve">
     <value>模拟鼠标活动，让系统保持非空闲状态。</value>
   </data>
   <data name="Program_UnexpectedError_Console" xml:space="preserve">
-    <value>Mouse Jiggler 遇到意外错误：{0}</value>
+    <value>DayOwl 遇到意外错误：{0}</value>
   </data>
   <data name="Program_UnexpectedError_Dialog" xml:space="preserve">
-    <value>Mouse Jiggler 遇到意外错误：
+    <value>DayOwl 遇到意外错误：
 
 {0}</value>
   </data>
@@ -151,5 +151,8 @@
   </data>
   <data name="MainForm_AlwaysInTrayLabel" xml:space="preserve">
     <value>始终显示在托盘中</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>DayOwl</value>
   </data>
 </root>

@@ -50,7 +50,7 @@ jobs:
       - name: Create zip archive
         run: |
           $publishPath = "${{ env.Solution_Path }}/bin/${{ matrix.configuration }}/publish/${{ matrix.profile }}"
-          $zipName = "MouseJiggler-${{ matrix.profile }}.zip"
+          $zipName = "DayOwl-${{ matrix.profile }}.zip"
           Compress-Archive -Path "$publishPath/*" -DestinationPath $zipName
 
       # Upload build artifacts
@@ -65,4 +65,4 @@ jobs:
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: MouseJiggler-${{ matrix.profile }}.zip
+          files: DayOwl-${{ matrix.profile }}.zip

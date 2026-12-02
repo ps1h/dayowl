@@ -64,7 +64,7 @@ public static class Program
         Console.Error.WriteLine (string.Format (GetResourceString ("Program_UnexpectedError_Console"), ex.Message));
       else
         MessageBox.Show (string.Format (GetResourceString ("Program_UnexpectedError_Dialog"), ex.Message),
-            @"Mouse Jiggler",
+            GetResourceString ("AppName"),
             MessageBoxButtons.OK,
             MessageBoxIcon.Error);
 
@@ -83,8 +83,8 @@ public static class Program
 
   private static int RootHandler (bool jiggle, bool minimized, JiggleMode mode, bool random, bool settings, int seconds, int distance, bool respectLockedState)
   {
-    // Ensure that we are the only instance of the Mouse Jiggler currently running.
-    var instance = new Mutex(false, "single instance: ArkaneSystems.MouseJiggler");
+    // Ensure that we are the only instance of DayOwl currently running.
+    var instance = new Mutex(false, "single instance: ps1h.DayOwl");
 
     try
     {
@@ -129,7 +129,7 @@ public static class Program
   }
 
   /// <summary>
-  ///     Signals an already-running Mouse Jiggler instance to stop jiggling, then exits without starting
+  ///     Signals an already-running DayOwl instance to stop jiggling, then exits without starting
   ///     a GUI of its own. Intended to be invoked by Task Scheduler (or similar) as a clean alternative to
   ///     a timed auto-stop feature built into the app itself.
   /// </summary>
