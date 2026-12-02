@@ -37,10 +37,11 @@
   -?, -h, --help - Показать справку.
   --version - Показать версию.
 
-Дневная сова — форк программы Mouse Jiggler от Arkane Systems (https://github.com/arkane-systems/mousejiggler).</value>
+Основано на коде Alistair J. R. Young и Dimitris Panokostas (лицензия Ms-PL).
+https://github.com/ps1h/dayowl</value>
   </data>
   <data name="AboutBox_TitleFormat" xml:space="preserve">
-    <value>О программе {0}</value>
+    <value>О программе «{0}»</value>
   </data>
   <data name="AboutBox_VersionFormat" xml:space="preserve">
     <value>Версия {0}</value>

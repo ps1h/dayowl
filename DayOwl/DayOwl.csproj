@@ -14,7 +14,7 @@
     <SelfContained>false</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SatelliteResourceLanguages>en;ru;zh-CN</SatelliteResourceLanguages>
-    <Authors>ps1h; based on Mouse Jiggler by Alistair J. R. Young, Dimitris Panokostas</Authors>
+    <Authors>ps1h; original code by Alistair J. R. Young, Dimitris Panokostas</Authors>
     <Company>ps1h</Company>
     <Description>
 DayOwl keeps your computer awake during the day by gently jiggling the mouse pointer, and goes to bed on time.
@@ -42,7 +42,8 @@ Command line options:
   -?, -h, --help - Show help and usage information
   --version - Show version information
 
-DayOwl is a fork of Mouse Jiggler by Arkane Systems (https://github.com/arkane-systems/mousejiggler).
+Based on original code by Alistair J. R. Young and Dimitris Panokostas (Ms-PL license).
+https://github.com/ps1h/dayowl
     </Description>
     <Copyright>Copyright © Alistair J. R. Young 2007-2026, ps1h 2026</Copyright>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>

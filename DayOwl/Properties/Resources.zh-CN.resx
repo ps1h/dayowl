@@ -155,4 +155,33 @@
   <data name="AppName" xml:space="preserve">
     <value>DayOwl</value>
   </data>
+  <data name="AboutBox_Description" xml:space="preserve">
+    <value>DayOwl 让您的电脑在白天保持清醒：它会轻轻晃动鼠标指针，防止屏幕保护程序启动、电脑被判定为空闲。到了晚上，它会按时“睡觉”。
+
+勾选“启用晃动”（或按 Ctrl+Shift+J）开始晃动，取消勾选即停止。晃动时托盘图标为绿色，停止时为红色。
+到达设定时间（默认 23:00）时会自动停止晃动，即使那时电脑处于睡眠状态，唤醒后也会立即停止。
+
+晃动模式（在“设置...”中）有四种：
+  - 普通：每次晃动时指针轻微移动。
+  - 禅：系统认为指针在移动，从而阻止屏幕保护程序，但指针实际上不动。某些应用的空闲检测可能无效。
+  - 圆形：指针按圆形轨迹移动。
+  - 直线：指针左右来回移动。
+其他设置：晃动间隔、距离倍率、随机间隔、锁定时暂停、定时停止时间、界面语言、托盘图标样式，以及始终在托盘中显示图标。
+
+命令行选项：
+  -j, --jiggle - 启动时即开始晃动。
+  -m, --minimized - 启动时最小化。
+  -o, --mode &lt;Circle|Linear|Normal|Zen&gt; - 以指定模式启动。[默认：Normal]
+  -r, --random - 启用随机间隔。
+  -s, --seconds &lt;秒&gt; - 晃动间隔（秒）。[默认：60]
+  -d, --distance &lt;倍率&gt; - 晃动距离倍率。[默认：1]
+  -g, --settings - 启动时显示设置面板。
+  -l, --respect-locked-state - 工作站锁定时暂停晃动。
+  --stop-jiggling - 通知正在运行的 DayOwl 停止晃动，然后退出。
+  -?, -h, --help - 显示帮助。
+  --version - 显示版本。
+
+基于 Alistair J. R. Young 和 Dimitris Panokostas 的原始代码（Ms-PL 许可证）。
+https://github.com/ps1h/dayowl</value>
+  </data>
 </root>

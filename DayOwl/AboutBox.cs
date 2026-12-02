@@ -29,8 +29,10 @@ public sealed partial class AboutBox : Form
     this.pbLogo.SizeMode = PictureBoxSizeMode.Zoom;
 
     // Initialize the about box to display the product information from the assembly information.
-    this.Text = string.Format (GetResourceString ("AboutBox_TitleFormat"), AssemblyTitle);
-    this.lbProductName.Text = AssemblyProduct;
+    // Use the localized app name ("Дневная сова" in Russian), matching the main window title.
+    var appName = GetResourceString ("AppName");
+    this.Text = string.Format (GetResourceString ("AboutBox_TitleFormat"), appName);
+    this.lbProductName.Text = appName;
     this.lbVersion.Text = string.Format (GetResourceString ("AboutBox_VersionFormat"), AssemblyVersion);
     this.lbCopyright.Text = AssemblyCopyright;
     this.lbCompanyName.Text = AssemblyCompany;

@@ -1,54 +1,70 @@
-# DayOwl
+<p align="center"><img src="docs/dayowl.png" width="96" alt="DayOwl"></p>
 
-**The owl that stays up all day so your PC does too — and goes to bed on time.**
+<h1 align="center">Дневная сова (DayOwl)</h1>
 
-[Русский](README.ru.md)
+<p align="center"><b>Сова, которая не спит днём, чтобы не спал ваш компьютер. А ночью спит, как положено.</b></p>
 
-DayOwl keeps Windows from going idle (screen saver, sleep, "away" status) by gently jiggling the mouse pointer. Unlike a real owl, it works during the day and reliably switches itself off at night.
+<p align="center"><b>Русский</b> · <a href="README.en.md">English</a> · <a href="README.zh-CN.md">中文</a></p>
 
-DayOwl is a fork of [Mouse Jiggler](https://github.com/arkane-systems/mousejiggler) by Arkane Systems (Alistair J. R. Young, Dimitris Panokostas). All credit for the original application goes to them.
+Дневная сова не даёт Windows считать компьютер бездействующим (заставка, сон, статус «отошёл»): она слегка двигает указатель мыши. В отличие от настоящей совы, работает днём и надёжно выключается ночью.
 
-## What's different from Mouse Jiggler
+## Скачать
 
-- **State-coloured tray icon** — green while jiggling, red while not.
-- **Scheduled auto-stop** — jiggling switches off at a set time (23:00 by default). It still happens if the computer was asleep at that moment: the stop is applied on wake-up. Switching back on stays manual (`Ctrl+Shift+J`, the checkbox or the tray menu).
-- **Pick your tray icon** — classic mouse, coffee, owl (default), ghost, robot, cat or rocket, all pixel art, all green/red by state.
-- **Always show in tray** — keeps the icon visible next to the clock (not hidden in the `^` overflow on Windows 11), also while the window is open.
-- **Russian translation** and a **language selector** in settings (system / English / Русский / 中文), applied instantly.
+**[Последняя версия →](https://github.com/ps1h/dayowl/releases/latest)**
 
-## Usage
+| Файл | Для кого |
+|---|---|
+| `DayOwl-win-x64.zip` | **Подходит почти всем.** Ничего доустанавливать не нужно |
+| `DayOwl-win-x64-net10.zip` | Тот же exe, но примерно в 8 раз меньше. Нужен установленный [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| `DayOwl-win-arm64.zip`, `DayOwl-win-arm64-net10.zip` | Windows на ARM-процессорах (ноутбуки на Snapdragon, Surface Pro X). На обычных компьютерах не запустятся |
 
-- `Ctrl+Shift+J` toggles jiggling from anywhere.
-- Tick **Jiggling?** to start, untick to stop. **Settings...** shows the rest: mode (Normal, Zen, Circle, Linear), interval, distance, random variation, pause while locked, minimize on start, auto-stop time, language, tray icon and always-in-tray.
-- Settings are remembered between runs. Jiggling itself always starts off unless you pass `-j`.
+Распакуйте архив в любую папку и запустите `DayOwl.exe`. Файл `DayOwl.dll.config` должен лежать рядом с exe, без него настройки не читаются.
 
-Command line:
+## Возможности
+
+- **Цветная иконка в трее**: зелёная, когда движение включено, красная, когда выключено.
+- **Автовыключение по расписанию**: движение отключается в заданное время (по умолчанию в 23:00). Сработает, даже если компьютер в этот момент спал, — сразу после пробуждения. Включение остаётся ручным.
+- **Горячая клавиша** `Ctrl+Shift+J` включает и выключает движение из любого места.
+- **Выбор иконки**: классическая мышь, кофе, сова (по умолчанию), привидение, робот, кот или ракета. Всё в пиксель-арте, всё зелёное или красное по состоянию.
+- **«Всегда показывать в трее»**: иконка всегда видна рядом с часами, а не спрятана под стрелкой `^` в Windows 11, и не пропадает при открытом окне.
+- **Четыре режима движения**: обычный, дзен (система «видит» движение, но указатель стоит на месте), круг, линия.
+- **Языки интерфейса**: русский, английский, китайский. Меняются в настройках сразу, без перезапуска.
+
+## Как пользоваться
+
+- Галочка **«Двигать?»** запускает и останавливает движение.
+- **«Настройки...»** открывают остальное: режим, интервал, дистанция, случайный разброс, пауза при блокировке, сворачивание при старте, время автовыключения, язык, иконка и «всегда в трее».
+- Настройки сохраняются между запусками. Само движение после запуска всегда выключено, если не указан ключ `-j`.
+
+Параметры командной строки:
 
 ```
-DayOwl [options]
-  -j, --jiggle                Start with jiggling enabled.
-  -m, --minimized             Start minimized.
-  -o, --mode <mode>           Normal, Zen, Circle or Linear.
-  -r, --random                Random timer variation.
-  -s, --seconds <seconds>     Jiggle interval in seconds. [default: 60]
-  -d, --distance <distance>   Jiggle distance multiplier. [default: 1]
-  -g, --settings              Show the settings panel.
-  -l, --respect-locked-state  Pause while the workstation is locked.
-  --stop-jiggling             Tell a running DayOwl to stop jiggling, then exit.
-  -?, -h, --help              Help.
-  --version                   Version.
+DayOwl [параметры]
+  -j, --jiggle                Запустить с включённым движением.
+  -m, --minimized             Запустить свёрнутым.
+  -o, --mode <режим>          Normal, Zen, Circle или Linear.
+  -r, --random                Случайный разброс интервала.
+  -s, --seconds <секунды>     Интервал движения в секундах. [по умолчанию: 60]
+  -d, --distance <множитель>  Множитель расстояния движения. [по умолчанию: 1]
+  -g, --settings              Открыть панель настроек.
+  -l, --respect-locked-state  Пауза, пока компьютер заблокирован.
+  --stop-jiggling             Попросить запущенную сову остановиться и выйти.
+  -?, -h, --help              Справка.
+  --version                   Версия.
 ```
 
-## Building
+## Сборка из исходников
 
-Requires the .NET 10 SDK on Windows.
+Нужен .NET 10 SDK под Windows.
 
 ```
 dotnet publish DayOwl/DayOwl.csproj -c Release -p:PublishProfile=standalone-x64
 ```
 
-The result is `DayOwl/bin/Release/publish/standalone-x64/DayOwl.exe`. Keep `DayOwl.dll.config` next to it: settings can't be read without it.
+Результат: `DayOwl/bin/Release/publish/standalone-x64/DayOwl.exe`.
 
-## License
+## Лицензия и авторы
 
-Same as the original: Microsoft Public License, modified — see [LICENSE](LICENSE), including its usage limitation. "Mouse Jiggler" and "Arkane Systems" are names of the original authors; DayOwl is an independent fork and is not endorsed by them.
+Microsoft Public License с изменениями — см. [LICENSE](LICENSE), включая ограничение на использование.
+
+Дневная сова основана на коде Alistair J. R. Young и Dimitris Panokostas; их авторские права сохранены согласно лицензии.

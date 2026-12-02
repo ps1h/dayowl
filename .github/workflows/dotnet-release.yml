@@ -20,8 +20,13 @@ jobs:
 
     strategy:
       matrix:
-        configuration: [Release]
-        profile: [mainline-arm64, mainline-x64, standalone-arm64, standalone-x64]
+        # "standalone" profiles are self-contained (no .NET install needed);
+        # "mainline" ones need the .NET 10 Desktop Runtime. Asset names say so plainly.
+        include:
+          - { configuration: Release, profile: standalone-x64,   asset: DayOwl-win-x64 }
+          - { configuration: Release, profile: mainline-x64,     asset: DayOwl-win-x64-net10 }
+          - { configuration: Release, profile: standalone-arm64, asset: DayOwl-win-arm64 }
+          - { configuration: Release, profile: mainline-arm64,   asset: DayOwl-win-arm64-net10 }
 
     runs-on: windows-latest
 
@@ -50,14 +55,14 @@ jobs:
       - name: Create zip archive
         run: |
           $publishPath = "${{ env.Solution_Path }}/bin/${{ matrix.configuration }}/publish/${{ matrix.profile }}"
-          $zipName = "DayOwl-${{ matrix.profile }}.zip"
+          $zipName = "${{ matrix.asset }}.zip"
           Compress-Archive -Path "$publishPath/*" -DestinationPath $zipName
 
       # Upload build artifacts
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Build Artifacts - ${{ matrix.configuration }} - ${{ matrix.profile }}
+          name: ${{ matrix.asset }}
           path: ${{ env.Solution_Path }}/bin/${{ matrix.configuration }}/publish/${{ matrix.profile }}/
 
       # Upload to release (only when triggered by release creation)
@@ -65,4 +70,4 @@ jobs:
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: DayOwl-${{ matrix.profile }}.zip
+          files: ${{ matrix.asset }}.zip
