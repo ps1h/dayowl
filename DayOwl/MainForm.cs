@@ -122,8 +122,7 @@ public partial class MainForm : Form
     this.PopulateIconList ();
 
     // Component initial setting
-    this.tsmiStartJiggling.Visible = !this.cbJiggling.Checked;
-    this.tsmiStopJiggling.Visible = this.cbJiggling.Checked;
+    this.UpdateTrayMenu ();
     this.UpdateTrayIcon ();
   }
 
@@ -210,17 +209,13 @@ public partial class MainForm : Form
 
   private void trayMenu_ClickExit (object sender, EventArgs e) => Application.Exit ();
 
-  private void trayMenu_ClickStartJiggling (object sender, EventArgs e)
-  {
-    this.cbJiggling.Checked = true;
-    this.UpdateNotificationAreaText ();
-  }
+  // Tray menu toggles drive the same controls as the window, so state, saving and the
+  // tray icon all stay in one place.
+  private void tsmiJiggle_Click (object? sender, EventArgs e) => this.cbJiggling.Checked = !this.cbJiggling.Checked;
 
-  private void trayMenu_ClickStopJiggling (object sender, EventArgs e)
-  {
-    this.cbJiggling.Checked = false;
-    this.UpdateNotificationAreaText ();
-  }
+  private void tsmiAutoStop_Click (object? sender, EventArgs e) => this.cbAutoStop.Checked = !this.cbAutoStop.Checked;
+
+  private void trayMenu_Opening (object? sender, CancelEventArgs e) => this.UpdateTrayMenu ();
 
   protected override void OnHandleCreated (EventArgs e)
   {
@@ -363,8 +358,39 @@ public partial class MainForm : Form
 
   private void UpdateTrayMenu ()
   {
-    this.trayMenu.Items[1].Visible = !this.cbJiggling.Checked;
-    this.trayMenu.Items[2].Visible = this.cbJiggling.Checked;
+    this.tsmiJiggle.Text = GetResourceString ("Tray_Jiggle");
+    this.tsmiJiggle.Checked = this.cbJiggling.Checked;
+
+    this.tsmiAutoStop.Text = GetResourceString ("MainForm_AutoStopLabel") + " " + this.AutoStopTime.ToString (@"hh\:mm", CultureInfo.InvariantCulture);
+    this.tsmiAutoStop.Checked = this.AutoStopEnabled;
+
+    this.tsmiTrayIcon.Text = GetResourceString ("Tray_Icon");
+    this.PopulateTrayIconSubmenu ();
+  }
+
+  /// <summary>
+  ///     Fills the tray menu's "Icon" submenu with every style, a small preview, and a check on the current one.
+  /// </summary>
+  private void PopulateTrayIconSubmenu ()
+  {
+    var items = this.tsmiTrayIcon.DropDownItems;
+    var oldItems = new ToolStripItem[items.Count];
+    items.CopyTo (oldItems, 0);
+    items.Clear ();
+    foreach (var old in oldItems)
+      old.Dispose ();
+
+    foreach (var style in Enum.GetValues<TrayIconStyle> ())
+    {
+      var item = new ToolStripMenuItem (GetTrayIconStyleDisplayName (style))
+      {
+        Checked = style == this._trayIconStyle,
+        Image = this.GetIconPreview (style),
+        Tag = style
+      };
+      item.Click += (_, _) => this.cmbTrayIcon.SelectedItem = style;
+      _ = items.Add (item);
+    }
   }
 
   private void jiggleTimer_Tick (object sender, EventArgs e)
@@ -570,7 +596,7 @@ public partial class MainForm : Form
              })
       SetText (control);
 
-    foreach (var item in new ToolStripItem[] { this.tsmiOpen, this.tsmiStartJiggling, this.tsmiStopJiggling, this.tsmiExit })
+    foreach (var item in new ToolStripItem[] { this.tsmiOpen, this.tsmiExit })
       SetItemText (item);
 
     this.cbAutoStop.Text = GetResourceString ("MainForm_AutoStopLabel");
@@ -749,11 +775,7 @@ public partial class MainForm : Form
     if (e.Index >= 0 && this.cmbTrayIcon.Items[e.Index] is TrayIconStyle style && this._classicIcon is not null)
     {
       var side = Math.Min (16, e.Bounds.Height - 2);
-      if (!this._iconPreviews.TryGetValue (style, out var preview))
-      {
-        preview = TrayIcons.Render (style, this._classicIcon, new Size (16, 16), TrayIcons.JigglingColor);
-        this._iconPreviews[style] = preview;
-      }
+      var preview = this.GetIconPreview (style)!;
 
       var previewBounds = new Rectangle (e.Bounds.Left + 2, e.Bounds.Top + ((e.Bounds.Height - side) / 2), side, side);
       e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
@@ -773,6 +795,23 @@ public partial class MainForm : Form
   }
 
   private readonly System.Collections.Generic.Dictionary<TrayIconStyle, Bitmap> _iconPreviews = new ();
+
+  /// <summary>
+  ///     A small green preview of a tray icon style, cached; shared by the settings list and the tray menu.
+  /// </summary>
+  private Bitmap? GetIconPreview (TrayIconStyle style)
+  {
+    if (this._classicIcon is null)
+      return null;
+
+    if (!this._iconPreviews.TryGetValue (style, out var preview))
+    {
+      preview = TrayIcons.Render (style, this._classicIcon, new Size (16, 16), TrayIcons.JigglingColor);
+      this._iconPreviews[style] = preview;
+    }
+
+    return preview;
+  }
 
   #endregion Tray icon state
 

@@ -57,8 +57,10 @@ namespace DayOwl
       this.scheduleTimer = new System.Windows.Forms.Timer (this.components);
       this.trayMenu = new System.Windows.Forms.ContextMenuStrip (this.components);
       this.tsmiOpen = new System.Windows.Forms.ToolStripMenuItem ();
-      this.tsmiStartJiggling = new System.Windows.Forms.ToolStripMenuItem ();
-      this.tsmiStopJiggling = new System.Windows.Forms.ToolStripMenuItem ();
+      this.tsmiJiggle = new System.Windows.Forms.ToolStripMenuItem ();
+      this.tsmiAutoStop = new System.Windows.Forms.ToolStripMenuItem ();
+      this.tsmiTrayIcon = new System.Windows.Forms.ToolStripMenuItem ();
+      this.tsmiSeparator = new System.Windows.Forms.ToolStripSeparator ();
       this.tsmiExit = new System.Windows.Forms.ToolStripMenuItem ();
       this.niTray = new System.Windows.Forms.NotifyIcon (this.components);
       this.flpLayout.SuspendLayout ();
@@ -338,7 +340,8 @@ namespace DayOwl
       // 
       // trayMenu
       // 
-      this.trayMenu.Items.AddRange (new System.Windows.Forms.ToolStripItem[] { this.tsmiOpen, this.tsmiStartJiggling, this.tsmiStopJiggling, this.tsmiExit });
+      this.trayMenu.Items.AddRange (new System.Windows.Forms.ToolStripItem[] { this.tsmiJiggle, this.tsmiAutoStop, this.tsmiTrayIcon, this.tsmiSeparator, this.tsmiOpen, this.tsmiExit });
+      this.trayMenu.Opening += this.trayMenu_Opening;
       this.trayMenu.Name = "trayMenu";
       this.trayMenu.Size = new System.Drawing.Size (143, 92);
       // 
@@ -349,19 +352,30 @@ namespace DayOwl
       this.tsmiOpen.Text = resources.GetString ("tsmiOpen.Text");
       this.tsmiOpen.Click += this.niTray_DoubleClick;
       // 
-      // tsmiStartJiggling
+      // tsmiJiggle
       // 
-      this.tsmiStartJiggling.Name = "tsmiStartJiggling";
-      this.tsmiStartJiggling.Size = new System.Drawing.Size (142, 22);
-      this.tsmiStartJiggling.Text = resources.GetString ("tsmiStartJiggling.Text");
-      this.tsmiStartJiggling.Click += this.trayMenu_ClickStartJiggling;
+      this.tsmiJiggle.Name = "tsmiJiggle";
+      this.tsmiJiggle.ShortcutKeyDisplayString = "Ctrl+Shift+J";
+      this.tsmiJiggle.Size = new System.Drawing.Size (142, 22);
+      this.tsmiJiggle.Text = "Jiggle the mouse";
+      this.tsmiJiggle.Click += this.tsmiJiggle_Click;
       // 
-      // tsmiStopJiggling
+      // tsmiAutoStop
       // 
-      this.tsmiStopJiggling.Name = "tsmiStopJiggling";
-      this.tsmiStopJiggling.Size = new System.Drawing.Size (142, 22);
-      this.tsmiStopJiggling.Text = resources.GetString ("tsmiStopJiggling.Text");
-      this.tsmiStopJiggling.Click += this.trayMenu_ClickStopJiggling;
+      this.tsmiAutoStop.Name = "tsmiAutoStop";
+      this.tsmiAutoStop.Size = new System.Drawing.Size (142, 22);
+      this.tsmiAutoStop.Text = "Auto-stop at";
+      this.tsmiAutoStop.Click += this.tsmiAutoStop_Click;
+      // 
+      // tsmiTrayIcon
+      // 
+      this.tsmiTrayIcon.Name = "tsmiTrayIcon";
+      this.tsmiTrayIcon.Size = new System.Drawing.Size (142, 22);
+      this.tsmiTrayIcon.Text = "Icon";
+      // 
+      // tsmiSeparator
+      // 
+      this.tsmiSeparator.Name = "tsmiSeparator";
       // 
       // tsmiExit
       // 
@@ -427,8 +441,10 @@ namespace DayOwl
     private System.Windows.Forms.CheckBox cbRandom;
     private System.Windows.Forms.CheckBox cbRespectLockedState;
     private System.Windows.Forms.ToolStripMenuItem tsmiOpen;
-    private System.Windows.Forms.ToolStripMenuItem tsmiStartJiggling;
-    private System.Windows.Forms.ToolStripMenuItem tsmiStopJiggling;
+    private System.Windows.Forms.ToolStripMenuItem tsmiJiggle;
+    private System.Windows.Forms.ToolStripMenuItem tsmiAutoStop;
+    private System.Windows.Forms.ToolStripMenuItem tsmiTrayIcon;
+    private System.Windows.Forms.ToolStripSeparator tsmiSeparator;
     private System.Windows.Forms.ToolStripMenuItem tsmiExit;
     private System.Windows.Forms.CheckBox cbAutoStop;
     private System.Windows.Forms.DateTimePicker dtpAutoStop;

@@ -184,4 +184,10 @@
 基于 Alistair J. R. Young 和 Dimitris Panokostas 的原始代码（Ms-PL 许可证）。
 https://github.com/ps1h/dayowl</value>
   </data>
+  <data name="Tray_Jiggle" xml:space="preserve">
+    <value>晃动鼠标</value>
+  </data>
+  <data name="Tray_Icon" xml:space="preserve">
+    <value>图标</value>
+  </data>
 </root>

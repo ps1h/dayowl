@@ -183,4 +183,10 @@ https://github.com/ps1h/dayowl</value>
   <data name="AppName" xml:space="preserve">
     <value>Дневная сова</value>
   </data>
+  <data name="Tray_Jiggle" xml:space="preserve">
+    <value>Двигать мышь</value>
+  </data>
+  <data name="Tray_Icon" xml:space="preserve">
+    <value>Иконка</value>
+  </data>
 </root>

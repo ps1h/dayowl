@@ -45,12 +45,6 @@
   <data name="tsmiOpen.Text" xml:space="preserve">
     <value>Открыть</value>
   </data>
-  <data name="tsmiStartJiggling.Text" xml:space="preserve">
-    <value>Запустить движение</value>
-  </data>
-  <data name="tsmiStopJiggling.Text" xml:space="preserve">
-    <value>Остановить движение</value>
-  </data>
   <data name="tsmiExit.Text" xml:space="preserve">
     <value>Выход</value>
   </data>

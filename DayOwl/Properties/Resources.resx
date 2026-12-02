@@ -260,4 +260,10 @@
   <data name="AppName" xml:space="preserve">
     <value>DayOwl</value>
   </data>
+  <data name="Tray_Jiggle" xml:space="preserve">
+    <value>Jiggle the mouse</value>
+  </data>
+  <data name="Tray_Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
 </root>
