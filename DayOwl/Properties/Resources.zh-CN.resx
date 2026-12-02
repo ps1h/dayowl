@@ -190,4 +190,13 @@ https://github.com/ps1h/dayowl</value>
   <data name="Tray_Icon" xml:space="preserve">
     <value>图标</value>
   </data>
+  <data name="MainForm_SettingsButton" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="MainForm_AboutTooltip" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="MainForm_TrayifyTooltip" xml:space="preserve">
+    <value>最小化到托盘</value>
+  </data>
 </root>

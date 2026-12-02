@@ -36,6 +36,7 @@ namespace DayOwl
       this.cmdAbout = new System.Windows.Forms.Button ();
       this.cmdTrayify = new System.Windows.Forms.Button ();
       this.cbSettings = new System.Windows.Forms.CheckBox ();
+      this.toolTip = new System.Windows.Forms.ToolTip (this.components);
       this.cbJiggling = new System.Windows.Forms.CheckBox ();
       this.panelSettings = new System.Windows.Forms.Panel ();
       this.nudPeriod = new System.Windows.Forms.NumericUpDown ();
@@ -127,9 +128,11 @@ namespace DayOwl
       // 
       // cbSettings
       // 
-      this.cbSettings.Location = new System.Drawing.Point (88, 5);
+      this.cbSettings.Appearance = System.Windows.Forms.Appearance.Button;
+      this.cbSettings.Location = new System.Drawing.Point (88, 2);
       this.cbSettings.Name = "cbSettings";
-      this.cbSettings.Size = new System.Drawing.Size (125, 19);
+      this.cbSettings.Size = new System.Drawing.Size (124, 23);
+      this.cbSettings.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
       this.cbSettings.TabIndex = 1;
       this.cbSettings.Text = resources.GetString ("cbSettings.Text");
       this.cbSettings.UseVisualStyleBackColor = true;
@@ -402,7 +405,7 @@ namespace DayOwl
       this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
       this.Icon = (System.Drawing.Icon)resources.GetObject ("$this.Icon");
       this.MaximizeBox = false;
-      this.MinimizeBox = false;
+      this.MinimizeBox = true;
       this.Name = "MainForm";
       this.Text = resources.GetString ("$this.Text");
       this.Load += this.MainForm_Load;
@@ -433,6 +436,7 @@ namespace DayOwl
     private System.Windows.Forms.ComboBox cmbJiggleMode;
     private System.Windows.Forms.Panel panelBase;
     private System.Windows.Forms.CheckBox cbSettings;
+    private System.Windows.Forms.ToolTip toolTip;
     private System.Windows.Forms.CheckBox cbJiggling;
     private System.Windows.Forms.Button cmdAbout;
     private System.Windows.Forms.NotifyIcon niTray;

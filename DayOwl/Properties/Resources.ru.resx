@@ -189,4 +189,13 @@ https://github.com/ps1h/dayowl</value>
   <data name="Tray_Icon" xml:space="preserve">
     <value>Иконка</value>
   </data>
+  <data name="MainForm_SettingsButton" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="MainForm_AboutTooltip" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="MainForm_TrayifyTooltip" xml:space="preserve">
+    <value>Свернуть в трей</value>
+  </data>
 </root>

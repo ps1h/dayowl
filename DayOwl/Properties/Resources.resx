@@ -266,4 +266,13 @@
   <data name="Tray_Icon" xml:space="preserve">
     <value>Icon</value>
   </data>
+  <data name="MainForm_SettingsButton" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="MainForm_AboutTooltip" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="MainForm_TrayifyTooltip" xml:space="preserve">
+    <value>Minimize to tray</value>
+  </data>
 </root>

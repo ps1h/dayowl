@@ -121,6 +121,10 @@ public partial class MainForm : Form
     this.CreateStateIcons ();
     this.PopulateIconList ();
 
+    // Settings button text and tooltips for the icon-only buttons.
+    this.UpdateSettingsButtonText ();
+    this.ApplyToolTips ();
+
     // Component initial setting
     this.UpdateTrayMenu ();
     this.UpdateTrayIcon ();
@@ -229,8 +233,18 @@ public partial class MainForm : Form
     base.OnHandleDestroyed (e);
   }
 
+  private const int SysCommandMessage = 0x0112; // WM_SYSCOMMAND
+  private const int MinimizeCommand = 0xF020;   // SC_MINIMIZE
+
   protected override void WndProc (ref Message m)
   {
+    // The title bar's minimize button tucks the owl into the tray, like the in-window button.
+    if (m.Msg == SysCommandMessage && (m.WParam.ToInt64 () & 0xFFF0) == MinimizeCommand)
+    {
+      this.MinimizeToTray ();
+      return;
+    }
+
     if (m.Msg == HotKeyMessage && m.WParam == (IntPtr)ToggleJigglingHotKeyId)
       this.cbJiggling.Checked = !this.cbJiggling.Checked;
     else if (m.Msg == PowerBroadcastMessage
@@ -275,7 +289,24 @@ public partial class MainForm : Form
 
   #region Property synchronization
 
-  private void cbSettings_CheckedChanged (object sender, EventArgs e) => this.panelSettings.Visible = this.cbSettings.Checked;
+  private void cbSettings_CheckedChanged (object sender, EventArgs e)
+  {
+    this.panelSettings.Visible = this.cbSettings.Checked;
+    this.UpdateSettingsButtonText ();
+  }
+
+  /// <summary>
+  ///     "⚙ Settings ▾" when the panel is closed, "⚙ Settings ▴" when it is open, so it reads as a button
+  ///     that expands something rather than an option to tick.
+  /// </summary>
+  private void UpdateSettingsButtonText () =>
+      this.cbSettings.Text = $"⚙ {GetResourceString ("MainForm_SettingsButton")} {(this.cbSettings.Checked ? "▴" : "▾")}";
+
+  private void ApplyToolTips ()
+  {
+    this.toolTip.SetToolTip (this.cmdAbout, GetResourceString ("MainForm_AboutTooltip"));
+    this.toolTip.SetToolTip (this.cmdTrayify, GetResourceString ("MainForm_TrayifyTooltip"));
+  }
 
   private void cbMinimize_CheckedChanged (object sender, EventArgs e) => this.MinimizeOnStartup = this.cbMinimize.Checked;
 
@@ -591,7 +622,7 @@ public partial class MainForm : Form
 
     foreach (var control in new Control[]
              {
-               this.cbJiggling, this.cbSettings, this.cbRandom, this.cbMinimize, this.cbRespectLockedState,
+               this.cbJiggling, this.cbRandom, this.cbMinimize, this.cbRespectLockedState,
                this.lblPeriodLabel, this.lblDistanceLabel
              })
       SetText (control);
@@ -603,6 +634,8 @@ public partial class MainForm : Form
     this.lblLanguage.Text = GetResourceString ("MainForm_LanguageLabel");
     this.lblTrayIcon.Text = GetResourceString ("MainForm_IconLabel");
     this.cbAlwaysInTray.Text = GetResourceString ("MainForm_AlwaysInTrayLabel");
+    this.UpdateSettingsButtonText ();
+    this.ApplyToolTips ();
     this.lbPeriod.Text = string.Format (GetResourceString ("MainForm_PeriodValueFormat"), this.JigglePeriod);
 
     // Combo boxes format their items on display; re-adding them makes them pick up the new names.
