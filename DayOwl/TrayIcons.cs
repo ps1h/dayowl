@@ -22,9 +22,10 @@ namespace DayOwl;
 /// </summary>
 public enum TrayIconStyle
 {
+  // Order is the order shown in the menus; settings store the name, so reordering is safe.
+  Owl,
   Classic,
   Coffee,
-  Owl,
   Ghost,
   Robot,
   Cat,
