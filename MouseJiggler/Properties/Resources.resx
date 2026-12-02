@@ -147,6 +147,12 @@
   <data name="MainForm_PeriodValueFormat" xml:space="preserve">
     <value>{0} s</value>
   </data>
+  <data name="MainForm_AutoStopLabel" xml:space="preserve">
+    <value>Auto-stop at</value>
+  </data>
+  <data name="MainForm_AutoStopBalloon" xml:space="preserve">
+    <value>Jiggling was stopped automatically on schedule ({0}).</value>
+  </data>
   <data name="MainForm_TrayEllipsis" xml:space="preserve">
     <value>...</value>
   </data>
@@ -217,5 +223,38 @@
     <value>Mouse Jiggler encountered an unexpected error:
 
 {0}</value>
+  </data>
+  <data name="MainForm_LanguageLabel" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+  <data name="MainForm_LanguageSystem" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="MainForm_IconLabel" xml:space="preserve">
+    <value>Icon:</value>
+  </data>
+  <data name="TrayIconStyle_Classic_DisplayName" xml:space="preserve">
+    <value>Classic mouse</value>
+  </data>
+  <data name="TrayIconStyle_Coffee_DisplayName" xml:space="preserve">
+    <value>Coffee</value>
+  </data>
+  <data name="TrayIconStyle_Owl_DisplayName" xml:space="preserve">
+    <value>Owl</value>
+  </data>
+  <data name="TrayIconStyle_Ghost_DisplayName" xml:space="preserve">
+    <value>Ghost</value>
+  </data>
+  <data name="TrayIconStyle_Robot_DisplayName" xml:space="preserve">
+    <value>Robot</value>
+  </data>
+  <data name="TrayIconStyle_Cat_DisplayName" xml:space="preserve">
+    <value>Cat</value>
+  </data>
+  <data name="TrayIconStyle_Rocket_DisplayName" xml:space="preserve">
+    <value>Rocket</value>
+  </data>
+  <data name="MainForm_AlwaysInTrayLabel" xml:space="preserve">
+    <value>Always show in tray</value>
   </data>
 </root>

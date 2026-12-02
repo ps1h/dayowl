@@ -13,6 +13,8 @@ using ArkaneSystems.MouseJiggler.Properties;
 using Microsoft.Win32;
 using System;
 using System.ComponentModel;
+using System.Drawing;
+using System.Globalization;
 using System.Threading;
 using System.Windows.Forms;
 using Windows.Win32.UI.Input.KeyboardAndMouse;
@@ -92,9 +94,35 @@ public partial class MainForm : Form
       this.panelSettings.Visible = true;
     }
 
+    // UI language selector.
+    this.cmbLanguage.Format += (_, e) =>
+    {
+      if (e.ListItem is string code)
+        e.Value = Localization.GetNativeName (code) ?? GetResourceString ("MainForm_LanguageSystem");
+    };
+    this.PopulateLanguageList ();
+
+    // Scheduled auto-stop settings.
+    this.cbAutoStop.Text = GetResourceString ("MainForm_AutoStopLabel");
+    this.lblLanguage.Text = GetResourceString ("MainForm_LanguageLabel");
+    this.dtpAutoStop.Value = DateTime.Today + ParseAutoStopTime (Settings.Default.AutoStopTime);
+    this.cbAutoStop.Checked = Settings.Default.AutoStopEnabled;
+    this.AutoStopEnabled = this.cbAutoStop.Checked;
+    this.dtpAutoStop.Enabled = this.cbAutoStop.Checked;
+
+    // Tray icons coloured by state: green = jiggling, red = not jiggling; picture chosen in settings.
+    this._trayIconStyle = ParseTrayIconStyle (Settings.Default.TrayIconStyle);
+    this.lblTrayIcon.Text = GetResourceString ("MainForm_IconLabel");
+    this.cbAlwaysInTray.Text = GetResourceString ("MainForm_AlwaysInTrayLabel");
+    this.cbAlwaysInTray.Checked = Settings.Default.AlwaysShowTrayIcon;
+    this._alwaysShowTrayIcon = this.cbAlwaysInTray.Checked;
+    this.CreateStateIcons ();
+    this.PopulateIconList ();
+
     // Component initial setting
     this.tsmiStartJiggling.Visible = !this.cbJiggling.Checked;
     this.tsmiStopJiggling.Visible = this.cbJiggling.Checked;
+    this.UpdateTrayIcon ();
   }
 
   public bool JiggleOnStartup { get; }
@@ -110,6 +138,11 @@ public partial class MainForm : Form
 
     if (this.JiggleOnStartup)
       this.cbJiggling.Checked = true;
+
+    this.scheduleTimer.Start ();
+
+    if (this.AlwaysShowTrayIcon)
+      this.ApplyTrayVisibility ();
   }
 
   protected override void OnFormClosing (FormClosingEventArgs e)
@@ -118,6 +151,8 @@ public partial class MainForm : Form
 
     this._stopJigglingWait?.Unregister (null);
     this._stopJigglingEvent?.Dispose ();
+
+    this.scheduleTimer.Stop ();
 
     base.OnFormClosing (e);
   }
@@ -203,7 +238,11 @@ public partial class MainForm : Form
       this.cbJiggling.Checked = !this.cbJiggling.Checked;
     else if (m.Msg == PowerBroadcastMessage
         && (m.WParam == (IntPtr)ResumeSuspendEvent || m.WParam == (IntPtr)ResumeAutomaticEvent))
+    {
+      // If the machine slept through the scheduled stop time, stop now rather than resuming.
+      this.EnforceAutoStop ();
       this.RestartJiggleTimerIfActive ();
+    }
 
     base.WndProc (ref m);
   }
@@ -284,8 +323,10 @@ public partial class MainForm : Form
 
   private void cbJiggling_CheckedChanged (object sender, EventArgs e)
   {
+    this.ArmAutoStop ();
     this.UpdateJigglingState ();
     this.UpdateTrayMenu ();
+    this.UpdateTrayIcon ();
     this.UpdateNotificationAreaText ();
   }
 
@@ -326,6 +367,10 @@ public partial class MainForm : Form
 
   private void jiggleTimer_Tick (object sender, EventArgs e)
   {
+    // Never jiggle past the scheduled stop time, even if the schedule timer hasn't fired yet.
+    if (this.EnforceAutoStop ())
+      return;
+
     // Re-assert on every tick rather than relying on the one call made when jiggling started: cheap,
     // and guards against the execution-state request silently lapsing (observed on some Modern Standby
     // hardware) without our ever being notified.
@@ -362,6 +407,373 @@ public partial class MainForm : Form
 
   #endregion Do the Jiggle!
 
+  #region Scheduled auto-stop
+
+  /// <summary>
+  ///     The moment at which jiggling must be switched off, or <c>null</c> if no stop is pending. Armed
+  ///     each time jiggling is switched on (as the next occurrence of the configured time), so turning
+  ///     jiggling on again after the stop time keeps it on until the same time the following day.
+  ///     Stored as an absolute moment rather than compared against the clock time of day, so that the
+  ///     stop still happens if the machine was asleep or the timer stalled when the time went by.
+  /// </summary>
+  private DateTime? _autoStopDeadline;
+
+  private bool _autoStopEnabled;
+
+  [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+  public bool AutoStopEnabled
+  {
+    get => this._autoStopEnabled;
+    set
+    {
+      this._autoStopEnabled = value;
+      Settings.Default.AutoStopEnabled = value;
+      Settings.Default.Save ();
+      this.ArmAutoStop ();
+      this.OnPropertyChanged (nameof (this.AutoStopEnabled));
+    }
+  }
+
+  [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+  public TimeSpan AutoStopTime => new (this.dtpAutoStop.Value.Hour, this.dtpAutoStop.Value.Minute, 0);
+
+  private static TimeSpan ParseAutoStopTime (string? value) =>
+      TimeSpan.TryParseExact (value, @"hh\:mm", CultureInfo.InvariantCulture, out var time)
+      && time >= TimeSpan.Zero && time < TimeSpan.FromDays (1)
+          ? time
+          : new TimeSpan (23, 0, 0);
+
+  private void cbAutoStop_CheckedChanged (object sender, EventArgs e)
+  {
+    this.dtpAutoStop.Enabled = this.cbAutoStop.Checked;
+    this.AutoStopEnabled = this.cbAutoStop.Checked;
+  }
+
+  private void dtpAutoStop_ValueChanged (object sender, EventArgs e)
+  {
+    Settings.Default.AutoStopTime = this.AutoStopTime.ToString (@"hh\:mm", CultureInfo.InvariantCulture);
+    Settings.Default.Save ();
+    this.ArmAutoStop ();
+  }
+
+  /// <summary>
+  ///     (Re)computes <see cref="_autoStopDeadline" /> from the current state and settings.
+  /// </summary>
+  private void ArmAutoStop ()
+  {
+    if (!this.AutoStopEnabled || !this.cbJiggling.Checked)
+    {
+      this._autoStopDeadline = null;
+      return;
+    }
+
+    var now = DateTime.Now;
+    var deadline = now.Date + this.AutoStopTime;
+    if (deadline <= now)
+      deadline = deadline.AddDays (1);
+
+    this._autoStopDeadline = deadline;
+  }
+
+  /// <summary>
+  ///     Switches jiggling off if the scheduled stop time has been reached.
+  /// </summary>
+  /// <returns><c>true</c> if jiggling was stopped.</returns>
+  private bool EnforceAutoStop ()
+  {
+    if (this._autoStopDeadline is not { } deadline || !this.cbJiggling.Checked || DateTime.Now < deadline)
+      return false;
+
+    this.cbJiggling.Checked = false;
+
+    if (this.niTray.Visible)
+      this.niTray.ShowBalloonTip (5000,
+          @"Mouse Jiggler",
+          string.Format (GetResourceString ("MainForm_AutoStopBalloon"), deadline.ToString ("HH:mm", CultureInfo.InvariantCulture)),
+          ToolTipIcon.Info);
+
+    return true;
+  }
+
+  private void scheduleTimer_Tick (object sender, EventArgs e) => this.EnforceAutoStop ();
+
+  #endregion Scheduled auto-stop
+
+  #region UI language
+
+  private bool _populatingLanguageList;
+
+  private void PopulateLanguageList ()
+  {
+    this._populatingLanguageList = true;
+    try
+    {
+      this.cmbLanguage.Items.Clear ();
+      foreach (var code in Localization.LanguageCodes)
+        _ = this.cmbLanguage.Items.Add (code);
+
+      var current = Settings.Default.Language ?? string.Empty;
+      this.cmbLanguage.SelectedItem = Array.IndexOf (Localization.LanguageCodes, current) >= 0 ? current : string.Empty;
+    }
+    finally
+    {
+      this._populatingLanguageList = false;
+    }
+  }
+
+  private void cmbLanguage_SelectedIndexChanged (object sender, EventArgs e)
+  {
+    if (this._populatingLanguageList || this.cmbLanguage.SelectedItem is not string code)
+      return;
+
+    if (code == (Settings.Default.Language ?? string.Empty))
+      return;
+
+    Settings.Default.Language = code;
+    Settings.Default.Save ();
+
+    Localization.Apply (code);
+    this.ApplyLocalizedTexts ();
+  }
+
+  /// <summary>
+  ///     Re-reads every user-visible string for the current UI culture, so a language change takes
+  ///     effect immediately without restarting. Only texts are re-applied (not the whole resource set),
+  ///     so layout and the state-coloured tray icon are left alone.
+  /// </summary>
+  private void ApplyLocalizedTexts ()
+  {
+    var resources = new ComponentResourceManager (typeof (MainForm));
+
+    void SetText (Control control)
+    {
+      var text = resources.GetString (control.Name + ".Text");
+      if (text is not null)
+        control.Text = text;
+    }
+
+    void SetItemText (ToolStripItem item)
+    {
+      var text = resources.GetString (item.Name + ".Text");
+      if (text is not null)
+        item.Text = text;
+    }
+
+    this.Text = resources.GetString ("$this.Text") ?? this.Text;
+
+    foreach (var control in new Control[]
+             {
+               this.cbJiggling, this.cbSettings, this.cbRandom, this.cbMinimize, this.cbRespectLockedState,
+               this.lblPeriodLabel, this.lblDistanceLabel
+             })
+      SetText (control);
+
+    foreach (var item in new ToolStripItem[] { this.tsmiOpen, this.tsmiStartJiggling, this.tsmiStopJiggling, this.tsmiExit })
+      SetItemText (item);
+
+    this.cbAutoStop.Text = GetResourceString ("MainForm_AutoStopLabel");
+    this.lblLanguage.Text = GetResourceString ("MainForm_LanguageLabel");
+    this.lblTrayIcon.Text = GetResourceString ("MainForm_IconLabel");
+    this.cbAlwaysInTray.Text = GetResourceString ("MainForm_AlwaysInTrayLabel");
+    this.lbPeriod.Text = string.Format (GetResourceString ("MainForm_PeriodValueFormat"), this.JigglePeriod);
+
+    // Combo boxes format their items on display; re-adding them makes them pick up the new names.
+    var mode = this.JiggleMode;
+    this.cmbJiggleMode.BeginUpdate ();
+    this.cmbJiggleMode.Items.Clear ();
+    foreach (JiggleMode m in Enum.GetValues<JiggleMode> ())
+      _ = this.cmbJiggleMode.Items.Add (m);
+    this.cmbJiggleMode.SelectedItem = mode;
+    this.cmbJiggleMode.EndUpdate ();
+
+    this.PopulateLanguageList ();
+    this.PopulateIconList ();
+
+    this.UpdateNotificationAreaText ();
+  }
+
+  #endregion UI language
+
+  #region Always show in tray
+
+  private bool _alwaysShowTrayIcon;
+
+  /// <summary>
+  ///     Retries promotion briefly after the icon is first shown, since Explorer only creates its
+  ///     NotifyIconSettings entry for this executable once the icon has appeared.
+  /// </summary>
+  private System.Windows.Forms.Timer? _promotionRetryTimer;
+
+  private int _promotionRetriesLeft;
+
+  [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+  public bool AlwaysShowTrayIcon
+  {
+    get => this._alwaysShowTrayIcon;
+    set
+    {
+      this._alwaysShowTrayIcon = value;
+      Settings.Default.AlwaysShowTrayIcon = value;
+      Settings.Default.Save ();
+      this.OnPropertyChanged (nameof (this.AlwaysShowTrayIcon));
+
+      // Explicitly un-promote when the option is turned off, so the checkbox means what it says.
+      if (!value)
+        _ = TrayPromotion.SetPromoted (false);
+
+      this.ApplyTrayVisibility ();
+    }
+  }
+
+  private void cbAlwaysInTray_CheckedChanged (object sender, EventArgs e) => this.AlwaysShowTrayIcon = this.cbAlwaysInTray.Checked;
+
+  /// <summary>
+  ///     The tray icon is shown while the window is hidden, and also while it is open if
+  ///     <see cref="AlwaysShowTrayIcon" /> is set.
+  /// </summary>
+  private void ApplyTrayVisibility ()
+  {
+    this.niTray.Visible = this.AlwaysShowTrayIcon || !this.Visible;
+    this.PromoteTrayIconIfWanted ();
+  }
+
+  private void PromoteTrayIconIfWanted ()
+  {
+    if (!this.AlwaysShowTrayIcon || !this.niTray.Visible)
+      return;
+
+    if (TrayPromotion.SetPromoted (true))
+      return;
+
+    // Explorer hasn't registered the icon yet; try again a few times.
+    this._promotionRetriesLeft = 10;
+    if (this._promotionRetryTimer is null)
+    {
+      this._promotionRetryTimer = new System.Windows.Forms.Timer (this.components) { Interval = 1000 };
+      this._promotionRetryTimer.Tick += (_, _) =>
+      {
+        if (TrayPromotion.SetPromoted (true) || --this._promotionRetriesLeft <= 0)
+          this._promotionRetryTimer!.Stop ();
+      };
+    }
+
+    this._promotionRetryTimer.Start ();
+  }
+
+  #endregion Always show in tray
+
+  #region Tray icon state
+
+  private Icon? _classicIcon;
+  private Icon? _jigglingIcon;
+  private Icon? _notJigglingIcon;
+  private TrayIconStyle _trayIconStyle;
+  private bool _populatingIconList;
+
+  private static TrayIconStyle ParseTrayIconStyle (string? value) =>
+      Enum.TryParse<TrayIconStyle> (value, true, out var style) && Enum.IsDefined (style) ? style : TrayIconStyle.Owl;
+
+  /// <summary>
+  ///     (Re)builds the green and red tray icons for the current <see cref="_trayIconStyle" />.
+  /// </summary>
+  private void CreateStateIcons ()
+  {
+    // The designer-assigned icon is the original mouse; keep it as the source for the Classic style.
+    this._classicIcon ??= this.niTray.Icon ?? this.Icon;
+    if (this._classicIcon is null)
+      return;
+
+    var size = SystemInformation.SmallIconSize;
+    var oldJiggling = this._jigglingIcon;
+    var oldNotJiggling = this._notJigglingIcon;
+
+    using (var on = TrayIcons.Render (this._trayIconStyle, this._classicIcon, size, TrayIcons.JigglingColor))
+      this._jigglingIcon = TrayIcons.ToIcon (on);
+    using (var off = TrayIcons.Render (this._trayIconStyle, this._classicIcon, size, TrayIcons.NotJigglingColor))
+      this._notJigglingIcon = TrayIcons.ToIcon (off);
+
+    this.UpdateTrayIcon ();
+
+    oldJiggling?.Dispose ();
+    oldNotJiggling?.Dispose ();
+  }
+
+  private void UpdateTrayIcon ()
+  {
+    var icon = this.cbJiggling.Checked ? this._jigglingIcon : this._notJigglingIcon;
+    if (icon is not null)
+      this.niTray.Icon = icon;
+  }
+
+  private void PopulateIconList ()
+  {
+    this._populatingIconList = true;
+    try
+    {
+      this.cmbTrayIcon.BeginUpdate ();
+      this.cmbTrayIcon.Items.Clear ();
+      foreach (var style in Enum.GetValues<TrayIconStyle> ())
+        _ = this.cmbTrayIcon.Items.Add (style);
+      this.cmbTrayIcon.SelectedItem = this._trayIconStyle;
+      this.cmbTrayIcon.EndUpdate ();
+    }
+    finally
+    {
+      this._populatingIconList = false;
+    }
+  }
+
+  private void cmbTrayIcon_SelectedIndexChanged (object sender, EventArgs e)
+  {
+    if (this._populatingIconList || this.cmbTrayIcon.SelectedItem is not TrayIconStyle style || style == this._trayIconStyle)
+      return;
+
+    this._trayIconStyle = style;
+    Settings.Default.TrayIconStyle = style.ToString ();
+    Settings.Default.Save ();
+
+    this.CreateStateIcons ();
+  }
+
+  private static string GetTrayIconStyleDisplayName (TrayIconStyle style) => GetResourceString ($"TrayIconStyle_{style}_DisplayName");
+
+  /// <summary>
+  ///     Draws each entry of the icon list with a small green preview of the icon next to its name.
+  /// </summary>
+  private void cmbTrayIcon_DrawItem (object? sender, DrawItemEventArgs e)
+  {
+    e.DrawBackground ();
+
+    if (e.Index >= 0 && this.cmbTrayIcon.Items[e.Index] is TrayIconStyle style && this._classicIcon is not null)
+    {
+      var side = Math.Min (16, e.Bounds.Height - 2);
+      if (!this._iconPreviews.TryGetValue (style, out var preview))
+      {
+        preview = TrayIcons.Render (style, this._classicIcon, new Size (16, 16), TrayIcons.JigglingColor);
+        this._iconPreviews[style] = preview;
+      }
+
+      var previewBounds = new Rectangle (e.Bounds.Left + 2, e.Bounds.Top + ((e.Bounds.Height - side) / 2), side, side);
+      e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+      e.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+      e.Graphics.DrawImage (preview, previewBounds);
+
+      var textBounds = Rectangle.FromLTRB (previewBounds.Right + 4, e.Bounds.Top, e.Bounds.Right, e.Bounds.Bottom);
+      TextRenderer.DrawText (e.Graphics,
+          GetTrayIconStyleDisplayName (style),
+          e.Font ?? this.cmbTrayIcon.Font,
+          textBounds,
+          e.ForeColor,
+          TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+    }
+
+    e.DrawFocusRectangle ();
+  }
+
+  private readonly System.Collections.Generic.Dictionary<TrayIconStyle, Bitmap> _iconPreviews = new ();
+
+  #endregion Tray icon state
+
   private void SystemEvents_SessionSwitch (object sender, SessionSwitchEventArgs e)
   {
     if (e.Reason != SessionSwitchReason.SessionLock && e.Reason != SessionSwitchReason.SessionUnlock)
@@ -396,6 +808,7 @@ public partial class MainForm : Form
     this.Visible = false;
     this.ShowInTaskbar = false;
     this.niTray.Visible = true;
+    this.PromoteTrayIconIfWanted ();
 
     this.UpdateNotificationAreaText ();
   }
@@ -404,7 +817,7 @@ public partial class MainForm : Form
   {
     this.Visible = true;
     this.ShowInTaskbar = true;
-    this.niTray.Visible = false;
+    this.niTray.Visible = this.AlwaysShowTrayIcon;
   }
 
   #endregion Minimize and restore

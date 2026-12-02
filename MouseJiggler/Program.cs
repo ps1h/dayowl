@@ -34,6 +34,18 @@ public static class Program
   [STAThread]
   public static int Main (string[] args)
   {
+    // Apply the user's chosen UI language before anything (including command-line help) is shown.
+    // Reading settings can fail (e.g. a broken user.config); fall back to the system language here and
+    // let the error surface through the normal error reporting below rather than crashing silently.
+    try
+    {
+      Localization.Apply (Settings.Default.Language);
+    }
+    catch (Exception)
+    {
+      Localization.Apply (null);
+    }
+
     // Attach to the parent process's console so we can display help, version information, and command-line errors.
     Program.AttachedToConsole = PInvoke.AttachConsole (Helpers.AttachParentProcess);
 

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutBox_Description" xml:space="preserve">
+    <value>Утилита, которая периодически двигает указатель мыши, чтобы не включалась заставка и компьютер не считался бездействующим.
+
+Поставьте галочку «Двигать?», чтобы начать движение мыши; снимите её, чтобы остановить. То же самое делает горячая клавиша Ctrl+Shift+J. Значок в трее зелёный, когда движение включено, и красный, когда выключено.
+
+Режим движения (в «Настройках...») может быть одним из четырёх:
+  - Обычный: указатель немного сдвигается при каждом движении.
+  - Дзен: система считает, что указатель движется, и не включает заставку, но сам указатель не двигается. Может срабатывать не во всех приложениях, отслеживающих бездействие.
+  - Круг: указатель движется по кругу.
+  - Линия: указатель смещается влево и вправо.
+Дополнительные настройки: интервал движения (в секундах), множитель расстояния, случайный разброс интервала, пауза при блокировке Windows, автоматическое выключение в заданное время и язык интерфейса.
+
+Параметры командной строки:
+  -j, --jiggle - Запустить с включённым движением.
+  -m, --minimized - Запустить свёрнутым.
+  -o, --mode &lt;Circle|Linear|Normal|Zen&gt; - Запустить в указанном режиме. [по умолчанию: Normal]
+  -r, --random - Запустить со случайным разбросом интервала.
+  -s, --seconds &lt;секунды&gt; - Интервал движения в секундах. [по умолчанию: 60]
+  -d, --distance &lt;множитель&gt; - Множитель расстояния движения. [по умолчанию: 1]
+  -g, --settings - Запустить с открытой панелью настроек.
+  -l, --respect-locked-state - Приостанавливать движение, пока рабочая станция заблокирована.
+  --stop-jiggling - Попросить уже запущенный экземпляр остановить движение и выйти.
+  -?, -h, --help - Показать справку.
+  --version - Показать версию.</value>
+  </data>
+  <data name="AboutBox_TitleFormat" xml:space="preserve">
+    <value>О программе {0}</value>
+  </data>
+  <data name="AboutBox_VersionFormat" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Error_InvalidJiggleModeValue" xml:space="preserve">
+    <value>Недопустимое значение режима движения</value>
+  </data>
+  <data name="Error_NoPatternForMode" xml:space="preserve">
+    <value>Для указанного режима нет шаблона движения.</value>
+  </data>
+  <data name="JiggleMode_Circle_DisplayName" xml:space="preserve">
+    <value>Круг</value>
+  </data>
+  <data name="JiggleMode_Linear_DisplayName" xml:space="preserve">
+    <value>Линия</value>
+  </data>
+  <data name="JiggleMode_Normal_DisplayName" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="JiggleMode_Zen_DisplayName" xml:space="preserve">
+    <value>Дзен</value>
+  </data>
+  <data name="MainForm_HotKeyRegistrationFailed" xml:space="preserve">
+    <value>Не удалось зарегистрировать глобальную горячую клавишу ({0}). Возможно, она уже занята другим приложением.</value>
+  </data>
+  <data name="MainForm_PeriodValueFormat" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="MainForm_AutoStopLabel" xml:space="preserve">
+    <value>Выключать в</value>
+  </data>
+  <data name="MainForm_AutoStopBalloon" xml:space="preserve">
+    <value>Движение мыши остановлено по расписанию ({0}).</value>
+  </data>
+  <data name="MainForm_LanguageLabel" xml:space="preserve">
+    <value>Язык:</value>
+  </data>
+  <data name="MainForm_LanguageSystem" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="MainForm_TrayEllipsis" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="MainForm_TrayNotJiggling" xml:space="preserve">
+    <value>Мышь не двигается.</value>
+  </data>
+  <data name="MainForm_TrayRandomSegment" xml:space="preserve">
+    <value> со случайным разбросом,</value>
+  </data>
+  <data name="MainForm_TrayStatusFormat" xml:space="preserve">
+    <value>Движение каждые {0} с,{1} режим: {2} (Δ {3}).</value>
+  </data>
+  <data name="Program_AlreadyRunning" xml:space="preserve">
+    <value>Mouse Jiggler уже запущен. Выход.</value>
+  </data>
+  <data name="Program_Error_DistanceTooLong" xml:space="preserve">
+    <value>Множитель расстояния не может быть больше 120.</value>
+  </data>
+  <data name="Program_Error_DistanceTooShort" xml:space="preserve">
+    <value>Множитель расстояния не может быть меньше 1.</value>
+  </data>
+  <data name="Program_Error_PeriodTooLong" xml:space="preserve">
+    <value>Интервал не может быть больше 10800 секунд.</value>
+  </data>
+  <data name="Program_Error_PeriodTooShort" xml:space="preserve">
+    <value>Интервал не может быть меньше 1 секунды.</value>
+  </data>
+  <data name="Program_HelpOption_Description" xml:space="preserve">
+    <value>Показать справку и сведения об использовании</value>
+  </data>
+  <data name="Program_OptDistance_Description" xml:space="preserve">
+    <value>Задать множитель расстояния движения.</value>
+  </data>
+  <data name="Program_OptJiggle_Description" xml:space="preserve">
+    <value>Запустить с включённым движением мыши.</value>
+  </data>
+  <data name="Program_OptMinimized_Description" xml:space="preserve">
+    <value>Запустить свёрнутым.</value>
+  </data>
+  <data name="Program_OptMode_Description" xml:space="preserve">
+    <value>Запустить в указанном режиме движения.</value>
+  </data>
+  <data name="Program_OptRandom_Description" xml:space="preserve">
+    <value>Запустить со случайным разбросом интервала.</value>
+  </data>
+  <data name="Program_OptSeconds_Description" xml:space="preserve">
+    <value>Задать интервал движения в секундах.</value>
+  </data>
+  <data name="Program_OptSettings_Description" xml:space="preserve">
+    <value>Запустить с открытой панелью настроек.</value>
+  </data>
+  <data name="Program_OptRespectLockedState_Description" xml:space="preserve">
+    <value>Приостанавливать движение (и разрешать сон), пока рабочая станция заблокирована.</value>
+  </data>
+  <data name="Program_OptStopJiggling_Description" xml:space="preserve">
+    <value>Попросить уже запущенный Mouse Jiggler остановить движение и выйти. Само приложение не запускается.</value>
+  </data>
+  <data name="Program_NoInstanceToStop" xml:space="preserve">
+    <value>Запущенный экземпляр Mouse Jiggler не найден.</value>
+  </data>
+  <data name="Program_RootCommand_Description" xml:space="preserve">
+    <value>Виртуально двигает мышь, чтобы компьютер не считался бездействующим.</value>
+  </data>
+  <data name="Program_UnexpectedError_Console" xml:space="preserve">
+    <value>В Mouse Jiggler произошла непредвиденная ошибка: {0}</value>
+  </data>
+  <data name="Program_UnexpectedError_Dialog" xml:space="preserve">
+    <value>В Mouse Jiggler произошла непредвиденная ошибка:
+
+{0}</value>
+  </data>
+  <data name="MainForm_IconLabel" xml:space="preserve">
+    <value>Иконка:</value>
+  </data>
+  <data name="TrayIconStyle_Classic_DisplayName" xml:space="preserve">
+    <value>Классическая мышь</value>
+  </data>
+  <data name="TrayIconStyle_Coffee_DisplayName" xml:space="preserve">
+    <value>Кофе</value>
+  </data>
+  <data name="TrayIconStyle_Owl_DisplayName" xml:space="preserve">
+    <value>Сова</value>
+  </data>
+  <data name="TrayIconStyle_Ghost_DisplayName" xml:space="preserve">
+    <value>Привидение</value>
+  </data>
+  <data name="TrayIconStyle_Robot_DisplayName" xml:space="preserve">
+    <value>Робот</value>
+  </data>
+  <data name="TrayIconStyle_Cat_DisplayName" xml:space="preserve">
+    <value>Кот</value>
+  </data>
+  <data name="TrayIconStyle_Rocket_DisplayName" xml:space="preserve">
+    <value>Ракета</value>
+  </data>
+  <data name="MainForm_AlwaysInTrayLabel" xml:space="preserve">
+    <value>Всегда показывать в трее</value>
+  </data>
+</root>

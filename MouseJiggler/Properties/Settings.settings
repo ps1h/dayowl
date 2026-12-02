@@ -20,5 +20,20 @@
     <Setting Name="RespectLockedState" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="AutoStopEnabled" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="AutoStopTime" Type="System.String" Scope="User">
+      <Value Profile="(Default)">23:00</Value>
+    </Setting>
+    <Setting Name="Language" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="TrayIconStyle" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Owl</Value>
+    </Setting>
+    <Setting Name="AlwaysShowTrayIcon" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

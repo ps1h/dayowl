@@ -30,7 +30,8 @@ public sealed partial class AboutBox : Form
     this.lbVersion.Text = string.Format (GetResourceString ("AboutBox_VersionFormat"), AssemblyVersion);
     this.lbCopyright.Text = AssemblyCopyright;
     this.lbCompanyName.Text = AssemblyCompany;
-    this.tbDescription.Text = AssemblyDescription;
+    // The assembly description is English-only; use a translation if the current language has one.
+    this.tbDescription.Text = Resources.ResourceManager.GetString ("AboutBox_Description", Resources.Culture) ?? AssemblyDescription;
   }
 
   private void cmdOk_Click (object sender, EventArgs e) => this.Close ();

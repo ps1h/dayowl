@@ -47,6 +47,14 @@ namespace ArkaneSystems.MouseJiggler
       this.cbRespectLockedState = new System.Windows.Forms.CheckBox ();
       this.cbRandom = new System.Windows.Forms.CheckBox ();
       this.cmbJiggleMode = new System.Windows.Forms.ComboBox ();
+      this.cbAutoStop = new System.Windows.Forms.CheckBox ();
+      this.dtpAutoStop = new System.Windows.Forms.DateTimePicker ();
+      this.lblLanguage = new System.Windows.Forms.Label ();
+      this.cmbLanguage = new System.Windows.Forms.ComboBox ();
+      this.lblTrayIcon = new System.Windows.Forms.Label ();
+      this.cmbTrayIcon = new System.Windows.Forms.ComboBox ();
+      this.cbAlwaysInTray = new System.Windows.Forms.CheckBox ();
+      this.scheduleTimer = new System.Windows.Forms.Timer (this.components);
       this.trayMenu = new System.Windows.Forms.ContextMenuStrip (this.components);
       this.tsmiOpen = new System.Windows.Forms.ToolStripMenuItem ();
       this.tsmiStartJiggling = new System.Windows.Forms.ToolStripMenuItem ();
@@ -65,6 +73,11 @@ namespace ArkaneSystems.MouseJiggler
       // 
       this.jiggleTimer.Interval = 1000;
       this.jiggleTimer.Tick += this.jiggleTimer_Tick;
+      // 
+      // scheduleTimer
+      // 
+      this.scheduleTimer.Interval = 15000;
+      this.scheduleTimer.Tick += this.scheduleTimer_Tick;
       // 
       // flpLayout
       // 
@@ -114,7 +127,7 @@ namespace ArkaneSystems.MouseJiggler
       // 
       this.cbSettings.Location = new System.Drawing.Point (88, 5);
       this.cbSettings.Name = "cbSettings";
-      this.cbSettings.Size = new System.Drawing.Size (77, 19);
+      this.cbSettings.Size = new System.Drawing.Size (125, 19);
       this.cbSettings.TabIndex = 1;
       this.cbSettings.Text = resources.GetString ("cbSettings.Text");
       this.cbSettings.UseVisualStyleBackColor = true;
@@ -142,9 +155,16 @@ namespace ArkaneSystems.MouseJiggler
       this.panelSettings.Controls.Add (this.cbRespectLockedState);
       this.panelSettings.Controls.Add (this.cbRandom);
       this.panelSettings.Controls.Add (this.cmbJiggleMode);
+      this.panelSettings.Controls.Add (this.cbAutoStop);
+      this.panelSettings.Controls.Add (this.dtpAutoStop);
+      this.panelSettings.Controls.Add (this.lblLanguage);
+      this.panelSettings.Controls.Add (this.cmbLanguage);
+      this.panelSettings.Controls.Add (this.lblTrayIcon);
+      this.panelSettings.Controls.Add (this.cmbTrayIcon);
+      this.panelSettings.Controls.Add (this.cbAlwaysInTray);
       this.panelSettings.Location = new System.Drawing.Point (8, 42);
       this.panelSettings.Name = "panelSettings";
-      this.panelSettings.Size = new System.Drawing.Size (309, 120);
+      this.panelSettings.Size = new System.Drawing.Size (309, 236);
       this.panelSettings.TabIndex = 1;
       this.panelSettings.Visible = false;
       // 
@@ -202,7 +222,7 @@ namespace ArkaneSystems.MouseJiggler
       // cbMinimize
       // 
       this.cbMinimize.AutoSize = true;
-      this.cbMinimize.Location = new System.Drawing.Point (158, 94);
+      this.cbMinimize.Location = new System.Drawing.Point (165, 94);
       this.cbMinimize.Name = "cbMinimize";
       this.cbMinimize.Size = new System.Drawing.Size (123, 19);
       this.cbMinimize.TabIndex = 7;
@@ -241,6 +261,80 @@ namespace ArkaneSystems.MouseJiggler
       this.cmbJiggleMode.Size = new System.Drawing.Size (115, 23);
       this.cmbJiggleMode.TabIndex = 0;
       this.cmbJiggleMode.SelectedIndexChanged += this.cmbJiggleMode_SelectedIndexChanged;
+      // 
+      // cbAutoStop
+      // 
+      this.cbAutoStop.AutoSize = true;
+      this.cbAutoStop.Location = new System.Drawing.Point (10, 124);
+      this.cbAutoStop.Name = "cbAutoStop";
+      this.cbAutoStop.Size = new System.Drawing.Size (128, 19);
+      this.cbAutoStop.TabIndex = 9;
+      this.cbAutoStop.Text = "Auto-stop at";
+      this.cbAutoStop.UseVisualStyleBackColor = true;
+      this.cbAutoStop.CheckedChanged += this.cbAutoStop_CheckedChanged;
+      // 
+      // dtpAutoStop
+      // 
+      this.dtpAutoStop.CustomFormat = "HH:mm";
+      this.dtpAutoStop.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+      this.dtpAutoStop.Location = new System.Drawing.Point (156, 121);
+      this.dtpAutoStop.Name = "dtpAutoStop";
+      this.dtpAutoStop.ShowUpDown = true;
+      this.dtpAutoStop.Size = new System.Drawing.Size (147, 23);
+      this.dtpAutoStop.TabIndex = 10;
+      this.dtpAutoStop.ValueChanged += this.dtpAutoStop_ValueChanged;
+      // 
+      // lblLanguage
+      // 
+      this.lblLanguage.AutoSize = true;
+      this.lblLanguage.Location = new System.Drawing.Point (10, 154);
+      this.lblLanguage.Name = "lblLanguage";
+      this.lblLanguage.Size = new System.Drawing.Size (62, 15);
+      this.lblLanguage.TabIndex = 11;
+      this.lblLanguage.Text = "Language:";
+      // 
+      // cmbLanguage
+      // 
+      this.cmbLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+      this.cmbLanguage.FormattingEnabled = true;
+      this.cmbLanguage.Location = new System.Drawing.Point (156, 150);
+      this.cmbLanguage.Name = "cmbLanguage";
+      this.cmbLanguage.Size = new System.Drawing.Size (147, 23);
+      this.cmbLanguage.TabIndex = 12;
+      this.cmbLanguage.SelectedIndexChanged += this.cmbLanguage_SelectedIndexChanged;
+      // 
+      // lblTrayIcon
+      // 
+      this.lblTrayIcon.AutoSize = true;
+      this.lblTrayIcon.Location = new System.Drawing.Point (10, 183);
+      this.lblTrayIcon.Name = "lblTrayIcon";
+      this.lblTrayIcon.Size = new System.Drawing.Size (33, 15);
+      this.lblTrayIcon.TabIndex = 13;
+      this.lblTrayIcon.Text = "Icon:";
+      // 
+      // cmbTrayIcon
+      // 
+      this.cmbTrayIcon.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+      this.cmbTrayIcon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+      this.cmbTrayIcon.FormattingEnabled = true;
+      this.cmbTrayIcon.ItemHeight = 18;
+      this.cmbTrayIcon.Location = new System.Drawing.Point (156, 179);
+      this.cmbTrayIcon.Name = "cmbTrayIcon";
+      this.cmbTrayIcon.Size = new System.Drawing.Size (147, 24);
+      this.cmbTrayIcon.TabIndex = 14;
+      this.cmbTrayIcon.DrawItem += this.cmbTrayIcon_DrawItem;
+      this.cmbTrayIcon.SelectedIndexChanged += this.cmbTrayIcon_SelectedIndexChanged;
+      // 
+      // cbAlwaysInTray
+      // 
+      this.cbAlwaysInTray.AutoSize = true;
+      this.cbAlwaysInTray.Location = new System.Drawing.Point (10, 210);
+      this.cbAlwaysInTray.Name = "cbAlwaysInTray";
+      this.cbAlwaysInTray.Size = new System.Drawing.Size (140, 19);
+      this.cbAlwaysInTray.TabIndex = 15;
+      this.cbAlwaysInTray.Text = "Always show in tray";
+      this.cbAlwaysInTray.UseVisualStyleBackColor = true;
+      this.cbAlwaysInTray.CheckedChanged += this.cbAlwaysInTray_CheckedChanged;
       // 
       // trayMenu
       // 
@@ -336,5 +430,13 @@ namespace ArkaneSystems.MouseJiggler
     private System.Windows.Forms.ToolStripMenuItem tsmiStartJiggling;
     private System.Windows.Forms.ToolStripMenuItem tsmiStopJiggling;
     private System.Windows.Forms.ToolStripMenuItem tsmiExit;
+    private System.Windows.Forms.CheckBox cbAutoStop;
+    private System.Windows.Forms.DateTimePicker dtpAutoStop;
+    private System.Windows.Forms.Label lblLanguage;
+    private System.Windows.Forms.ComboBox cmbLanguage;
+    private System.Windows.Forms.Label lblTrayIcon;
+    private System.Windows.Forms.ComboBox cmbTrayIcon;
+    private System.Windows.Forms.CheckBox cbAlwaysInTray;
+    private System.Windows.Forms.Timer scheduleTimer;
   }
 }

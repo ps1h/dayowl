@@ -94,5 +94,65 @@ namespace ArkaneSystems.MouseJiggler.Properties {
                 this["RespectLockedState"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool AutoStopEnabled {
+            get {
+                return ((bool)(this["AutoStopEnabled"]));
+            }
+            set {
+                this["AutoStopEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("23:00")]
+        public string AutoStopTime {
+            get {
+                return ((string)(this["AutoStopTime"]));
+            }
+            set {
+                this["AutoStopTime"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string Language {
+            get {
+                return ((string)(this["Language"]));
+            }
+            set {
+                this["Language"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Owl")]
+        public string TrayIconStyle {
+            get {
+                return ((string)(this["TrayIconStyle"]));
+            }
+            set {
+                this["TrayIconStyle"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool AlwaysShowTrayIcon {
+            get {
+                return ((bool)(this["AlwaysShowTrayIcon"]));
+            }
+            set {
+                this["AlwaysShowTrayIcon"] = value;
+            }
+        }
     }
 }

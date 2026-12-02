@@ -113,4 +113,43 @@
 
 {0}</value>
   </data>
+  <data name="MainForm_AutoStopLabel" xml:space="preserve">
+    <value>定时停止于</value>
+  </data>
+  <data name="MainForm_AutoStopBalloon" xml:space="preserve">
+    <value>已按计划自动停止晃动（{0}）。</value>
+  </data>
+  <data name="MainForm_LanguageLabel" xml:space="preserve">
+    <value>语言：</value>
+  </data>
+  <data name="MainForm_LanguageSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="MainForm_IconLabel" xml:space="preserve">
+    <value>图标：</value>
+  </data>
+  <data name="TrayIconStyle_Classic_DisplayName" xml:space="preserve">
+    <value>经典鼠标</value>
+  </data>
+  <data name="TrayIconStyle_Coffee_DisplayName" xml:space="preserve">
+    <value>咖啡</value>
+  </data>
+  <data name="TrayIconStyle_Owl_DisplayName" xml:space="preserve">
+    <value>猫头鹰</value>
+  </data>
+  <data name="TrayIconStyle_Ghost_DisplayName" xml:space="preserve">
+    <value>幽灵</value>
+  </data>
+  <data name="TrayIconStyle_Robot_DisplayName" xml:space="preserve">
+    <value>机器人</value>
+  </data>
+  <data name="TrayIconStyle_Cat_DisplayName" xml:space="preserve">
+    <value>猫</value>
+  </data>
+  <data name="TrayIconStyle_Rocket_DisplayName" xml:space="preserve">
+    <value>火箭</value>
+  </data>
+  <data name="MainForm_AlwaysInTrayLabel" xml:space="preserve">
+    <value>始终显示在托盘中</value>
+  </data>
 </root>

@@ -5,3 +5,4 @@ GetCursorPos
 SetThreadExecutionState
 RegisterHotKey
 UnregisterHotKey
+DestroyIcon
