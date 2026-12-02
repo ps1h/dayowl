@@ -32,8 +32,8 @@ Unzip anywhere and run `DayOwl.exe`. Keep `DayOwl.dll.config` next to it: settin
 
 ## Usage
 
-- Tick **Jiggling?** to start, untick to stop.
-- **Settings...** shows the rest: mode, interval, distance, random variation, pause while locked, minimize on start, auto-stop time, language, tray icon and always-in-tray.
+- Tick **Jiggling?** to start, untick to stop. The title-bar minimize button tucks the window into the tray; the close button exits.
+- **⚙ Settings** shows the rest: mode, interval, distance, random variation, pause while locked, minimize on start, auto-stop time, language, tray icon and always-in-tray.
 - Settings are remembered between runs. Jiggling itself always starts off unless you pass `-j`.
 
 Command line:
